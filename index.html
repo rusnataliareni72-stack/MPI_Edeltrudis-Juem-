@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-amber-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPI Prakarya Kelas 7 - Kerajinan Serat Alam</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome for Touch-Friendly Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fdf8f6',
+              100: '#f2e8e5',
+              500: '#d97706',
+              600: '#b45309',
+              700: '#78350f',
+              800: '#451a03',
+            },
+            eco: {
+              500: '#059669',
+              600: '#047857',
+              700: '#065f46',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* IFP Touch Optimizations */
+    button, input, textarea, select {
+      touch-action: manipulation;
+    }
+    .touch-target {
+      min-height: 48px;
+      min-width: 48px;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d97706;
+      border-radius: 8px;
+    }
+    canvas {
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="h-full text-slate-800 antialiased flex flex-col font-sans select-none overflow-x-hidden">
+
+  <!-- Navigation / Top Control Bar for IFP -->
+  <header id="top-bar" class="bg-amber-800 text-white shadow-md sticky top-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between flex-wrap gap-2">
+      <!-- Title & Branding -->
+      <div class="flex items-center space-x-3">
+        <div class="bg-amber-600 p-2.5 rounded-xl shadow">
+          <i class="fa-solid fa-seedling text-2xl text-amber-100"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg md:text-xl tracking-tight leading-none text-amber-100">MPI PRAKARYA SMP</h1>
+          <p class="text-xs text-amber-200/80 font-medium mt-1">Kerajinan Serat Alam • Kelas 7</p>
+        </div>
+      </div>
+
+      <!-- User Info Badge (Hidden on Intro) -->
+      <div id="user-badge" class="hidden items-center bg-amber-900/60 px-4 py-2 rounded-xl border border-amber-700/50 text-sm">
+        <i class="fa-solid fa-user-graduate text-amber-300 mr-2"></i>
+        <div>
+          <span id="display-user-name" class="font-bold text-white block leading-none">Siswa</span>
+          <span id="display-user-school" class="text-xs text-amber-200/80 leading-none">Sekolah</span>
+        </div>
+      </div>
+
+      <!-- Quick Action Controls -->
+      <div class="flex items-center space-x-2">
+        <!-- Progress Bar Indicator -->
+        <div id="top-progress-container" class="hidden items-center bg-amber-900/80 px-3 py-1.5 rounded-xl border border-amber-700/60 text-xs mr-2">
+          <i class="fa-solid fa-trophy text-amber-400 mr-2"></i>
+          <span class="mr-2 text-amber-200">Progres:</span>
+          <div class="w-24 bg-amber-950 rounded-full h-3 overflow-hidden border border-amber-700">
+            <div id="top-progress-bar" class="bg-gradient-to-r from-amber-400 to-emerald-400 h-full w-0 transition-all duration-500"></div>
+          </div>
+          <span id="top-progress-text" class="ml-2 font-bold text-amber-300">0%</span>
+        </div>
+
+        <!-- Fullscreen Button -->
+        <button id="btn-fullscreen" onclick="toggleFullScreen()" class="touch-target bg-amber-700 hover:bg-amber-600 text-white px-3 py-2 rounded-xl font-semibold flex items-center shadow transition active:scale-95" title="Layar Penuh">
+          <i class="fa-solid fa-expand text-lg"></i>
+          <span class="hidden md:inline ml-2 text-xs">Layar Penuh</span>
+        </button>
+
+        <!-- Home Button -->
+        <button id="btn-home" onclick="navTo('sec-menu')" class="hidden touch-target bg-amber-600 hover:bg-amber-500 text-white px-3 py-2 rounded-xl font-semibold items-center shadow transition active:scale-95">
+          <i class="fa-solid fa-house text-lg"></i>
+          <span class="hidden md:inline ml-2 text-xs">Menu Utama</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Content Wrapper -->
+  <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col justify-center">
+
+    <!-- SECTION 1: HALAMAN DEPAN / INTRO -->
+    <section id="sec-intro" class="section-panel active block">
+      <div class="bg-white rounded-3xl shadow-xl border-2 border-amber-200 p-6 md:p-10 relative overflow-hidden">
+        <!-- Decorative Background Elements -->
+        <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+          <i class="fa-solid fa-leaf text-9xl text-amber-900"></i>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <!-- Left Column: Motivation Note -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center space-x-2 bg-amber-100 text-amber-800 px-4 py-1.5 rounded-full text-sm font-bold border border-amber-300">
+              <i class="fa-solid fa-chalkboard-user"></i>
+              <span>Pengantar dari Guru Pengampu</span>
+            </div>
+
+            <h2 class="text-2xl md:text-4xl font-extrabold text-amber-950 leading-tight">
+              Selamat Datang di Petualangan <span class="text-amber-600 underline decoration-amber-400">Kerajinan Serat Alam!</span>
+            </h2>
+
+            <!-- Teacher Note Card -->
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-l-4 border-amber-600 p-5 rounded-r-2xl shadow-sm">
+              <p class="italic text-slate-700 text-base md:text-lg leading-relaxed mb-3">
+                "Halo anak-anak hebat Kelas 7 SMP! Mari kita jelajahi kekayaan kearifan lokal melalui kerajinan serat alam. Asah kreativitasmu dalam merancang sketsa, memilih teknik terbaik, dan berkolaborasi bersama teman-temanmu!"
+              </p>
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold text-lg shadow">
+                  RR
+                </div>
+                <div>
+                  <h4 class="font-bold text-amber-900">Ibu Rusnatalia Reni, S.Pd.</h4>
+                  <p class="text-xs text-amber-700">Guru Prakarya • SMP Negeri 3 Geleo Asa</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Student Login Form -->
+            <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200 space-y-4">
+              <h3 class="font-bold text-slate-800 text-lg flex items-center">
+                <i class="fa-solid fa-id-card text-amber-600 mr-2"></i> Masukkan Identitas Pemain (IFP Touch Input)
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nama Lengkap Murid</label>
+                  <input type="text" id="input-fullname" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-base">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Asal Sekolah</label>
+                  <input type="text" id="input-school" value="SMP Negeri 3 Geleo Asa" placeholder="Contoh: SMPN 3 Geleo Asa" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-base">
+                </div>
+              </div>
+              <button onclick="startApp()" class="touch-target w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-4 rounded-xl text-lg shadow-lg hover:shadow-xl transition duration-200 flex items-center justify-center space-x-2 active:scale-98">
+                <span>Mulai Petualangan Belajar</span>
+                <i class="fa-solid fa-circle-arrow-right text-xl"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Visual Hero -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="bg-gradient-to-tr from-amber-200 via-orange-100 to-amber-50 p-8 rounded-3xl border-2 border-amber-300/60 shadow-lg text-center w-full max-w-sm">
+              <div class="w-28 h-28 mx-auto bg-amber-600 rounded-full flex items-center justify-center text-white text-5xl shadow-inner mb-4">
+                <i class="fa-solid fa-basket-shopping"></i>
+              </div>
+              <h3 class="font-extrabold text-amber-900 text-xl mb-1">Media Interaktif IFP</h3>
+              <p class="text-sm text-slate-600 mb-4">Dioptimalkan untuk Layar Sentuh Papan Interaktif Digital</p>
+              <div class="flex justify-center space-x-2">
+                <span class="bg-amber-200 text-amber-800 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-hand-pointer mr-1"></i> Touch Ready</span>
+                <span class="bg-emerald-200 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-people-group mr-1"></i> Kolaboratif</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MAIN MENU HUB -->
+    <section id="sec-menu" class="section-panel hidden">
+      <div class="space-y-6">
+        <!-- Welcome Greeting Header -->
+        <div class="bg-gradient-to-r from-amber-700 to-amber-900 text-white p-6 rounded-3xl shadow-lg flex flex-col md:flex-row justify-between items-center gap-4">
+          <div>
+            <span class="bg-amber-500/30 text-amber-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Dashboard Utama</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold mt-1">Pilih Menu Pembelajaran</h2>
+            <p class="text-amber-200 text-sm mt-1">Pilih salah satu modul di bawah ini untuk memulai belajar secara mandiri atau kelompok.</p>
+          </div>
+          <button onclick="navTo('sec-guide')" class="touch-target bg-amber-500 hover:bg-amber-400 text-amber-950 font-bold px-5 py-3 rounded-2xl shadow flex items-center space-x-2 transition">
+            <i class="fa-solid fa-compass text-lg"></i>
+            <span>Tujuan & Panduan</span>
+          </button>
+        </div>
+
+        <!-- Menu Grid Buttons -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Card 1: Tujuan & Panduan -->
+          <div onclick="navTo('sec-guide')" class="bg-white hover:bg-amber-50/50 p-6 rounded-3xl border-2 border-amber-200 shadow-md hover:shadow-xl transition duration-300 cursor-pointer group flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 bg-amber-100 text-amber-700 rounded-2xl flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300 mb-4">
+                <i class="fa-solid fa-bullseye"></i>
+              </div>
+              <h3 class="font-extrabold text-xl text-slate-800 group-hover:text-amber-700 transition">1. Tujuan & Panduan</h3>
+              <p class="text-sm text-slate-600 mt-2">Pahami Target Pembelajaran dan petunjuk operasional papan sentuh IFP.</p>
+            </div>
+            <div class="mt-6 flex items-center text-xs font-bold text-amber-600">
+              <span>Buka Menu</span> <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+
+          <!-- Card 2: Rangkuman Materi -->
+          <div onclick="navTo('sec-materi')" class="bg-white hover:bg-amber-50/50 p-6 rounded-3xl border-2 border-amber-200 shadow-md hover:shadow-xl transition duration-300 cursor-pointer group flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300 mb-4">
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+              <h3 class="font-extrabold text-xl text-slate-800 group-hover:text-emerald-700 transition">2. Rangkuman Materi</h3>
+              <p class="text-sm text-slate-600 mt-2">Pelajari jenis serat alam, teknik pembuatan, dan produk penerapannya.</p>
+            </div>
+            <div class="mt-6 flex items-center text-xs font-bold text-emerald-600">
+              <span>Pelajari Materi</span> <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+
+          <!-- Card 3: Ayo Berpetualang (Gamifikasi) -->
+          <div onclick="navTo('sec-adventure')" class="bg-white hover:bg-amber-50/50 p-6 rounded-3xl border-2 border-amber-300 shadow-md hover:shadow-xl transition duration-300 cursor-pointer group flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-3 right-3 bg-gradient-to-r from-amber-500 to-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">
+              3 Level • 9 Tantangan
+            </div>
+            <div>
+              <div class="w-14 h-14 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300 mb-4">
+                <i class="fa-solid fa-gamepad"></i>
+              </div>
+              <h3 class="font-extrabold text-xl text-slate-800 group-hover:text-orange-600 transition">3. Ayo Berpetualang</h3>
+              <p class="text-sm text-slate-600 mt-2">Tantangan interaktif bertingkat (Mudah, Sedang, Sulit) untuk menguji pemahaman.</p>
+            </div>
+            <div class="mt-6 flex items-center text-xs font-bold text-orange-600">
+              <span>Mulai Petualangan</span> <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+
+          <!-- Card 4: Asesmen Sumatif Proyek -->
+          <div onclick="navTo('sec-asesmen')" class="bg-white hover:bg-amber-50/50 p-6 rounded-3xl border-2 border-amber-200 shadow-md hover:shadow-xl transition duration-300 cursor-pointer group flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 bg-sky-100 text-sky-700 rounded-2xl flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300 mb-4">
+                <i class="fa-solid fa-pen-ruler"></i>
+              </div>
+              <h3 class="font-extrabold text-xl text-slate-800 group-hover:text-sky-700 transition">4. Asesmen Sumatif (Proyek)</h3>
+              <p class="text-sm text-slate-600 mt-2">Praktik merancang sketsa kerajinan serat alam menggunakan Canvas Studio IFP.</p>
+            </div>
+            <div class="mt-6 flex items-center text-xs font-bold text-sky-600">
+              <span>Buka Canvas Studio</span> <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+
+          <!-- Card 5: Tantangan HOTS -->
+          <div onclick="navTo('sec-hots')" class="bg-white hover:bg-amber-50/50 p-6 rounded-3xl border-2 border-amber-200 shadow-md hover:shadow-xl transition duration-300 cursor-pointer group flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 bg-purple-100 text-purple-700 rounded-2xl flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300 mb-4">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <h3 class="font-extrabold text-xl text-slate-800 group-hover:text-purple-700 transition">5. Tantangan HOTS</h3>
+              <p class="text-sm text-slate-600 mt-2">Analisis kasus nyata pembuatan kerajinan dari masalah serat alam lokal.</p>
+            </div>
+            <div class="mt-6 flex items-center text-xs font-bold text-purple-600">
+              <span>Jawab Tantangan</span> <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+
+          <!-- Card 6: Refleksi & Penutup -->
+          <div onclick="navTo('sec-refleksi')" class="bg-white hover:bg-amber-50/50 p-6 rounded-3xl border-2 border-amber-200 shadow-md hover:shadow-xl transition duration-300 cursor-pointer group flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 bg-rose-100 text-rose-700 rounded-2xl flex items-center justify-center text-2xl group-hover:scale-110 transition duration-300 mb-4">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+              <h3 class="font-extrabold text-xl text-slate-800 group-hover:text-rose-700 transition">6. Refleksi & Pengembang</h3>
+              <p class="text-sm text-slate-600 mt-2">Refleksi pembelajaran mandiri dan profil pengembang media pembelajaran.</p>
+            </div>
+            <div class="mt-6 flex items-center text-xs font-bold text-rose-600">
+              <span>Isi Refleksi</span> <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TUJUAN & PANDUAN PENGGUNAAN -->
+    <section id="sec-guide" class="section-panel hidden">
+      <div class="bg-white rounded-3xl p-6 md:p-8 border-2 border-amber-200 shadow-xl space-y-8">
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b pb-4 border-slate-200">
+          <div>
+            <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Langkah Awal</span>
+            <h2 class="text-2xl font-extrabold text-slate-800">Tujuan Pembelajaran & Panduan IFP</h2>
+          </div>
+          <button onclick="navTo('sec-menu')" class="touch-target text-slate-500 hover:text-amber-700 text-xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Objectives Card -->
+          <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-2xl border border-amber-200 space-y-4">
+            <h3 class="font-extrabold text-xl text-amber-900 flex items-center">
+              <i class="fa-solid fa-bullseye text-amber-600 mr-3 text-2xl"></i> Tujuan Pembelajaran
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed font-medium">
+              Melalui Media Pembelajaran Interaktif ini, murid Kelas 7 SMP diharapkan mampu:
+            </p>
+            <ul class="space-y-3 text-sm text-slate-700">
+              <li class="flex items-start">
+                <i class="fa-solid fa-circle-check text-emerald-600 mt-1 mr-3"></i>
+                <span><strong>Merancang Sketsa Kerajinan:</strong> Membuat visualisasi rancangan produk berbahan serat alam secara kreatif dan artistik.</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa-solid fa-circle-check text-emerald-600 mt-1 mr-3"></i>
+                <span><strong>Memilih Teknik Tepat:</strong> Menganalisis dan menentukan teknik pengolahan (menganyam, memintal, menenun, macrame) yang sesuai karakteristik serat.</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa-solid fa-circle-check text-emerald-600 mt-1 mr-3"></i>
+                <span><strong>Kolaboratif & Mandiri:</strong> Bekerja sama dalam tim pada papan interaktif digital untuk memecahkan masalah desain.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- IFP Touch Guide Card -->
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+            <h3 class="font-extrabold text-xl text-slate-800 flex items-center">
+              <i class="fa-solid fa-hand-pointer text-sky-600 mr-3 text-2xl"></i> Panduan Penggunaan IFP
+            </h3>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-white p-3 rounded-xl border flex flex-col items-center text-center">
+                <i class="fa-solid fa-fingerprint text-sky-600 text-2xl mb-1"></i>
+                <span class="font-bold">Sentuhan (Tap)</span>
+                <span class="text-slate-500">Gunakan satu jari untuk memilih jawaban/menu.</span>
+              </div>
+              <div class="bg-white p-3 rounded-xl border flex flex-col items-center text-center">
+                <i class="fa-solid fa-file-pen text-sky-600 text-2xl mb-1"></i>
+                <span class="font-bold">Stylus / Sentuh Canvas</span>
+                <span class="text-slate-500">Gunakan jari/stylus untuk menggambar sketsa.</span>
+              </div>
+              <div class="bg-white p-3 rounded-xl border flex flex-col items-center text-center">
+                <i class="fa-solid fa-expand text-sky-600 text-2xl mb-1"></i>
+                <span class="font-bold">Fullscreen Mode</span>
+                <span class="text-slate-500">Tekan tombol pojok kanan atas untuk layar penuh.</span>
+              </div>
+              <div class="bg-white p-3 rounded-xl border flex flex-col items-center text-center">
+                <i class="fa-solid fa-users text-sky-600 text-2xl mb-1"></i>
+                <span class="font-bold">Kerja Kelompok</span>
+                <span class="text-slate-500">Siswa bergantian maju ke depan papan digital.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Continue Button -->
+        <div class="flex justify-end">
+          <button onclick="navTo('sec-materi')" class="touch-target bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 rounded-xl shadow flex items-center space-x-2">
+            <span>Lanjut ke Rangkuman Materi</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: RANGKUMAN MATERI -->
+    <section id="sec-materi" class="section-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 md:p-8 border-2 border-amber-200 shadow-xl space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4 border-slate-200">
+          <div>
+            <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Modul Pembelajaran</span>
+            <h2 class="text-2xl font-extrabold text-slate-800">Kerajinan Serat Alam & Pemanfaatannya</h2>
+          </div>
+          <!-- Material Navigation Tabs -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchMateriTab('tab-jenis')" id="btn-tab-jenis" class="tab-materi-btn active bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold transition">1. Jenis Serat</button>
+            <button onclick="switchMateriTab('tab-teknik')" id="btn-tab-teknik" class="tab-materi-btn bg-slate-100 text-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition">2. Teknik Pembuatan</button>
+            <button onclick="switchMateriTab('tab-sketsa')" id="btn-tab-sketsa" class="tab-materi-btn bg-slate-100 text-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition">3. Merancang Sketsa</button>
+            <button onclick="switchMateriTab('tab-penerapan')" id="btn-tab-penerapan" class="tab-materi-btn bg-slate-100 text-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition">4. Contoh Penerapan</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: JENIS SERAT -->
+        <div id="tab-jenis" class="tab-materi-content block space-y-4">
+          <h3 class="font-extrabold text-lg text-emerald-900">A. Klasifikasi Bahan Serat Alam</h3>
+          <p class="text-sm text-slate-600">Serat alam adalah bahan berupa potongan-potongan komponen yang membentuk jaringan memanjang yang utuh. Terbagi menjadi 2 kategori utama:</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Tumbuhan -->
+            <div class="bg-emerald-50/60 p-5 rounded-2xl border border-emerald-200">
+              <h4 class="font-bold text-emerald-800 text-base mb-2 flex items-center">
+                <i class="fa-solid fa-leaf text-emerald-600 mr-2"></i> Serat Tumbuhan (Vegetabel)
+              </h4>
+              <ul class="text-xs text-slate-700 space-y-2">
+                <li>• <strong>Serat Pelepah Pisang:</strong> Kuat, tekstur kasar, cocok untuk tas dan tempat tisu.</li>
+                <li>• <strong>Serat Eceng Gondok:</strong> Lentur setelah dikeringkan, ideal untuk anyaman keranjang.</li>
+                <li>• <strong>Serat Pandan / Mendong:</strong> Lembut dan mudah diwarnai, biasa untuk tikar.</li>
+                <li>• <strong>Serat Sabut Kelapa:</strong> Tahan air, sabut tebal untuk keset dan pot bunga.</li>
+              </ul>
+            </div>
+            <!-- Hewan -->
+            <div class="bg-amber-50/60 p-5 rounded-2xl border border-amber-200">
+              <h4 class="font-bold text-amber-800 text-base mb-2 flex items-center">
+                <i class="fa-solid fa-paw text-amber-600 mr-2"></i> Serat Hewan (Animal)
+              </h4>
+              <ul class="text-xs text-slate-700 space-y-2">
+                <li>• <strong>Serat Wol (Bulu Domba):</strong> Sangat hangat, tebal, elastis untuk kain tenun.</li>
+                <li>• <strong>Serat Sutra (Kepompong Ulat Sutra):</strong> Halus, berkilau, mewah untuk kain bermutu tinggi.</li>
+                <li>• <strong>Serat Bulu Alpaka / Unta:</strong> Menahan panas dengan sangat baik.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: TEKNIK PEMBUATAN -->
+        <div id="tab-teknik" class="tab-materi-content hidden space-y-4">
+          <h3 class="font-extrabold text-lg text-emerald-900">B. Teknik Pengolahan Kerajinan Serat Alam</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-stone-50 p-4 rounded-2xl border text-center">
+              <div class="w-12 h-12 bg-amber-600 text-white rounded-xl mx-auto flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-border-all"></i></div>
+              <h4 class="font-bold text-slate-800 text-sm">Menganyam</h4>
+              <p class="text-xs text-slate-500 mt-1">Menyilangkan jalur serat secara berselang-seling (pakan & lusi). Contoh: Tikar pandan.</p>
+            </div>
+            <div class="bg-stone-50 p-4 rounded-2xl border text-center">
+              <div class="w-12 h-12 bg-emerald-600 text-white rounded-xl mx-auto flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-scroll"></i></div>
+              <h4 class="font-bold text-slate-800 text-sm">Memintal</h4>
+              <p class="text-xs text-slate-500 mt-1">Pilin serat pendek menjadi benang atau tali yang panjang dan kuat. Contoh: Tali sabut kelapa.</p>
+            </div>
+            <div class="bg-stone-50 p-4 rounded-2xl border text-center">
+              <div class="w-12 h-12 bg-sky-600 text-white rounded-xl mx-auto flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-grip-lines"></i></div>
+              <h4 class="font-bold text-slate-800 text-sm">Menenun</h4>
+              <p class="text-xs text-slate-500 mt-1">Prosedur pembuatan kain dengan menganyam benang benang lusi dan pakan memakai alat tenun.</p>
+            </div>
+            <div class="bg-stone-50 p-4 rounded-2xl border text-center">
+              <div class="w-12 h-12 bg-purple-600 text-white rounded-xl mx-auto flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-knot"></i></div>
+              <h4 class="font-bold text-slate-800 text-sm">Macrame / Mengikat</h4>
+              <p class="text-xs text-slate-500 mt-1">Seni simpul-menyimpul beberapa helai tali benang serat menjadi hiasan gantung / tas.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: SKETSA -->
+        <div id="tab-sketsa" class="tab-materi-content hidden space-y-4">
+          <h3 class="font-extrabold text-lg text-emerald-900">C. Tahapan Merancang Sketsa Produk Kerajinan</h3>
+          <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-5 rounded-2xl border border-amber-200">
+            <ol class="list-decimal list-inside space-y-3 text-xs md:text-sm text-slate-700">
+              <li><strong>Eksplorasi Ide & Identifikasi Masalah:</strong> Tentukan fungsi barang yang akan dibuat (Fungsi Pakai vs Fungsi Hias).</li>
+              <li><strong>Pengamatan Bahan Serat:</strong> Sesuaikan sketsa dengan kelenturan dan daya tahan serat yang dipilih.</li>
+              <li><strong>Pembuatan Sketsa Awal (Alternative Sketches):</strong> Buat 2-3 sketsa alternatif bentuk visual.</li>
+              <li><strong>Penetapan Sketsa Terbaik & Proporsi Detail:</strong> Tentukan ukuran (panjang, lebar, tinggi) dan teknik sambungan.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- TAB 4: PENERAPAN -->
+        <div id="tab-penerapan" class="tab-materi-content hidden space-y-4">
+          <h3 class="font-extrabold text-lg text-emerald-900">D. Contoh Penerapan dalam Kehidupan Sehari-hari</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div class="bg-white p-4 rounded-2xl border shadow-sm">
+              <i class="fa-solid fa-bag-shopping text-3xl text-amber-700 mb-2"></i>
+              <h5 class="font-bold text-xs text-slate-800">Tas Eceng Gondok</h5>
+              <p class="text-[10px] text-slate-500 mt-1">Fashion ramah lingkungan & kokoh</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border shadow-sm">
+              <i class="fa-solid fa-[#f00] fa-rug text-3xl text-emerald-700 mb-2"></i>
+              <h5 class="font-bold text-xs text-slate-800">Keset Sabut Kelapa</h5>
+              <p class="text-[10px] text-slate-500 mt-1">Penyerap kotoran pintu masuk</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border shadow-sm">
+              <i class="fa-solid fa-hat-cowboy text-3xl text-orange-700 mb-2"></i>
+              <h5 class="font-bold text-xs text-slate-800">Topi Anyaman Pandan</h5>
+              <p class="text-[10px] text-slate-500 mt-1">Pelindung panas terik matahari</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border shadow-sm">
+              <i class="fa-solid fa-shirt text-3xl text-purple-700 mb-2"></i>
+              <h5 class="font-bold text-xs text-slate-800">Busana Kain Sutra</h5>
+              <p class="text-[10px] text-slate-500 mt-1">Pakaian adat / pesta mewah</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center pt-4 border-t">
+          <button onclick="navTo('sec-menu')" class="touch-target bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-2.5 rounded-xl text-sm">Kembali ke Menu</button>
+          <button onclick="navTo('sec-adventure')" class="touch-target bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow flex items-center space-x-2">
+            <span>Mulai Ayo Berpetualang!</span>
+            <i class="fa-solid fa-gamepad"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: AYO BERPETUALANG (GAMIFIKASI) -->
+    <section id="sec-adventure" class="section-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 md:p-8 border-2 border-amber-200 shadow-xl space-y-6">
+
+        <!-- Header Petualangan -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4 border-slate-200">
+          <div>
+            <span class="text-xs font-bold text-orange-600 uppercase tracking-wider">Tantangan Game IFP</span>
+            <h2 class="text-2xl font-extrabold text-slate-800">Ayo Berpetualang: Serat Alam Quest</h2>
+          </div>
+          <!-- Level Status Bar -->
+          <div class="flex items-center space-x-2 bg-amber-50 px-4 py-2 rounded-2xl border border-amber-200">
+            <i class="fa-solid fa-star text-amber-500 text-lg"></i>
+            <span class="text-xs font-bold text-slate-700">Skor Total: <span id="adventure-score" class="text-amber-700 text-base">0</span> Poin</span>
+          </div>
+        </div>
+
+        <!-- Level Selector Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+          <!-- Level 1 Card -->
+          <div id="card-lvl-1" class="bg-amber-50 border-2 border-amber-400 p-5 rounded-2xl relative shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold bg-amber-200 text-amber-900 px-3 py-1 rounded-full">Level 1</span>
+              <i id="lock-lvl-1" class="fa-solid fa-lock-open text-emerald-600 text-lg"></i>
+            </div>
+            <h3 class="font-extrabold text-slate-800 text-base">Mengenal Bahan Serat</h3>
+            <p class="text-xs text-slate-600 mt-1 mb-4">Identifikasi jenis dan asal bahan serat alam.</p>
+
+            <!-- Sub-Challenges Easy, Medium, Hard -->
+            <div class="space-y-2">
+              <button onclick="startChallenge(1, 'mudah')" id="btn-lvl-1-mudah" class="touch-target w-full bg-white hover:bg-emerald-50 border border-slate-200 text-xs font-bold py-2 rounded-xl text-left px-3 flex justify-between items-center">
+                <span>Mudah (Pilihan Ganda)</span>
+                <span id="star-1-mudah" class="text-slate-300"><i class="fa-solid fa-star"></i></span>
+              </button>
+              <button onclick="startChallenge(1, 'sedang')" id="btn-lvl-1-sedang" class="touch-target w-full bg-white hover:bg-emerald-50 border border-slate-200 text-xs font-bold py-2 rounded-xl text-left px-3 flex justify-between items-center">
+                <span>Sedang (Sifat Bahan)</span>
+                <span id="star-1-sedang" class="text-slate-300"><i class="fa-solid fa-star"></i></span>
+              </button>
+              <button onclick="startChallenge(1, 'sulit')" id="btn-lvl-1-sulit" class="touch-target w-full bg-white hover:bg-emerald-50 border border-slate-200 text-xs font-bold py-2 rounded-xl text-left px-3 flex justify-between items-center">
+                <span>Sulit (Analisis Kegunaan)</span>
+                <span id="star-1-sulit" class="text-slate-300"><i class="fa-solid fa-star"></i></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Level 2 Card -->
+          <div id="card-lvl-2" class="bg-slate-100 border-2 border-slate-300 p-5 rounded-2xl relative shadow-sm opacity-90">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold bg-slate-200 text-slate-700 px-3 py-1 rounded-full">Level 2</span>
+              <i id="lock-lvl-2" class="fa-solid fa-lock text-slate-400 text-lg"></i>
+            </div>
+            <h3 class="font-extrabold text-slate-800 text-base">Master Teknik Kerajinan</h3>
+            <p class="text-xs text-slate-600 mt-1 mb-4">Penguasaan teknik menganyam, memintal & macrame.</p>
+
+            <div class="space-y-2">
+              <button onclick="startChallenge(2, 'mudah')" id="btn-lvl-2-mudah" disabled class="touch-target w-full bg-white border border-slate-200 text-xs font-bold py-2 rounded-xl text-left px-3 flex justify-between items-center opacity-60">
+                <span>Mudah (Pencocokan Teknik)</span>
+                <span id="star-2-mudah" class="text-slate-300"><i class="fa-solid fa-star"></i></span>
+              </button>
+              <button onclick="startChallenge(2, 'sedang')" id="btn-lvl-2-sedang" disabled class="touch-target w-full bg-white border border-slate-200 text-xs font-bold py-2 rounded-xl text-left px-3 flex justify-between items-center opacity-60">
+                <span>Sedang (Urutan Proses)</span>
+                <span id="star-2-sedang" class="text-slate-300"><i class="fa-solid fa-star"></i></span>
+              </button>
+              <button onclick="startChallenge(2, 'sulit')" id="btn-lvl-2-sulit" disabled class="touch-target w-full bg-white border border-slate-200 text-xs font-bold py-2 rounded-xl text-left px-3 flex justify-between items-center opacity-60">
+                <span>Sulit (Solusi Kerusakan)</span>
+                <span id="star-2-sulit" class="text-slate-300"><i class="fa-solid fa-star"></i></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Level 3 Card -->
+          <div id="card-lvl-3" class="bg-slate-100 border-2 border-slate-300 p-5 rounded-2xl relative shadow-sm opacity-90">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold bg-slate-200 text-slate-700 px-3 py-1 rounded-full">Level 3</span>
+              <i id="lock-lvl-3" class="fa-solid fa-lock text-slate-400 text-lg"></i>
+            </div>
+            <h3 class="font-extrabold text-slate-800 text-base">Arsitek Sketsa Karya</h3>
+            <p class="text-xs text-slate-600 mt-1 mb-4">Merancang bentuk sketsa dan kelayakan fungsi.</p>
+
+            <div class="space-y-2">
+              <button onclick="startChallenge(3, 'mudah')" id="btn-lvl-3-mudah" disabled class="touch-target w-full bg-white border border-slate-200 text-xs font-bold py-2 rounded-xl text-left px-3 flex justify-between items-center opacity-60">
+                <span>Mudah (Prinsip Sketsa)</span>
+                <span id="star-3-mudah" class="text-slate-300"><i class="fa-solid fa-star"></i></span>
+              </button>
+              <button onclick="startChallenge(3, 'sedang')" id="btn-lvl-3-sedang" disabled class="touch-target w-full bg-white border border-slate-200 text-xs font-bold py-2 rounded-xl text-left px-3 flex justify-between items-center opacity-60">
+                <span>Sedang (Kombinasi Bahan)</span>
+                <span id="star-3-sedang" class="text-slate-300"><i class="fa-solid fa-star"></i></span>
+              </button>
+              <button onclick="startChallenge(3, 'sulit')" id="btn-lvl-3-sulit" disabled class="touch-target w-full bg-white border border-slate-200 text-xs font-bold py-2 rounded-xl text-left px-3 flex justify-between items-center opacity-60">
+                <span>Sulit (Evaluasi Desain)</span>
+                <span id="star-3-sulit" class="text-slate-300"><i class="fa-solid fa-star"></i></span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Dynamic Challenge Modal Area -->
+        <div id="challenge-box" class="hidden bg-stone-50 border-2 border-amber-300 p-6 rounded-2xl shadow-inner space-y-4">
+          <div class="flex justify-between items-center">
+            <span id="challenge-title-badge" class="bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">Tantangan L1 - Mudah</span>
+            <button onclick="closeChallengeBox()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+          </div>
+          <p id="challenge-question" class="font-bold text-slate-800 text-base md:text-lg">Soal Tantangan akan muncul di sini?</p>
+
+          <!-- Quiz Option Buttons -->
+          <div id="challenge-options" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Options dynamically generated by JS -->
+          </div>
+
+          <!-- Feedback Box -->
+          <div id="challenge-feedback" class="hidden p-4 rounded-xl font-bold text-sm"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: ASESMEN SUMATIF (PROYEK DIGITAL & SKETSA CANVAS) -->
+    <section id="sec-asesmen" class="section-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 md:p-8 border-2 border-amber-200 shadow-xl space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4 border-slate-200">
+          <div>
+            <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">Praktik Sumatif Kelompok</span>
+            <h2 class="text-2xl font-extrabold text-slate-800">Proyek Sketsa Studio IFP</h2>
+          </div>
+          <div class="bg-sky-50 text-sky-800 text-xs font-bold px-3 py-1.5 rounded-full border border-sky-200">
+            <i class="fa-solid fa-users mr-1"></i> Kolaboratif 3-4 Murid
+          </div>
+        </div>
+
+        <!-- Instruction Brief -->
+        <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-xs md:text-sm text-slate-700 space-y-1">
+          <p class="font-bold text-amber-900"><i class="fa-solid fa-circle-info mr-1"></i> Instruksi Proyek Praktik:</p>
+          <p>1. Diskusikan dengan kelompokmu produk kerajinan serat alam apa yang akan dibuat (misal: Tempat Tisu Pelepah Pisang / Tas Eceng Gondok).</p>
+          <p>2. Gambar sketsa produk pada Canvas Studio di bawah ini menggunakan jari/stylus Papan Digital IFP.</p>
+          <p>3. Tentukan jenis bahan serat dan teknik pembuatan yang dipilah!</p>
+        </div>
+
+        <!-- Interactive Canvas Studio Area -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+          <!-- Drawing Board (Canvas) -->
+          <div class="lg:col-span-8 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-700 text-xs uppercase"><i class="fa-solid fa-palette text-amber-600 mr-1"></i> Papan Gambar Sentuh IFP</span>
+              <!-- Controls -->
+              <div class="flex items-center space-x-2">
+                <input type="color" id="canvas-color" value="#78350f" class="w-8 h-8 rounded border cursor-pointer">
+                <button onclick="setBrushSize(3)" class="bg-slate-100 hover:bg-slate-200 text-xs font-bold px-2 py-1 rounded">Halus</button>
+                <button onclick="setBrushSize(8)" class="bg-slate-100 hover:bg-slate-200 text-xs font-bold px-2 py-1 rounded">Tebal</button>
+                <button onclick="clearCanvas()" class="bg-red-100 text-red-700 hover:bg-red-200 text-xs font-bold px-3 py-1 rounded"><i class="fa-solid fa-trash mr-1"></i> Hapus</button>
+              </div>
+            </div>
+
+            <div class="border-2 border-dashed border-amber-300 rounded-2xl bg-stone-50 overflow-hidden shadow-inner relative">
+              <canvas id="sketch-canvas" width="650" height="360" class="w-full h-80 bg-white cursor-crosshair"></canvas>
+            </div>
+          </div>
+
+          <!-- Design Metadata Form -->
+          <div class="lg:col-span-4 bg-stone-50 p-5 rounded-2xl border border-stone-200 space-y-4">
+            <h4 class="font-bold text-slate-800 text-sm border-b pb-2">Spesifikasi Rancangan Karya</h4>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Nama Produk Kerajinan</label>
+              <input type="text" id="project-title" placeholder="Contoh: Kotak Tisu Pandan" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 outline-none focus:ring-1 focus:ring-amber-500">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Bahan Serat Alam Utama</label>
+              <select id="project-material" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 outline-none focus:ring-1 focus:ring-amber-500">
+                <option value="Eceng Gondok">Serat Eceng Gondok</option>
+                <option value="Pelepah Pisang">Serat Pelepah Pisang</option>
+                <option value="Daun Pandan">Serat Daun Pandan</option>
+                <option value="Sabut Kelapa">Serat Sabut Kelapa</option>
+                <option value="Wol / Sutra">Serat Hewan (Wol/Sutra)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Teknik Pembuatan Utama</label>
+              <select id="project-technique" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 outline-none focus:ring-1 focus:ring-amber-500">
+                <option value="Menganyam">Teknik Menganyam</option>
+                <option value="Memintal">Teknik Memintal</option>
+                <option value="Menenun">Teknik Menenun</option>
+                <option value="Macrame">Teknik Macrame / Mengikat</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Alasan Pemilihan Teknik</label>
+              <textarea id="project-reason" rows="3" placeholder="Jelaskan mengapa teknik ini cocok..." class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 outline-none focus:ring-1 focus:ring-amber-500"></textarea>
+            </div>
+
+            <button onclick="submitProject()" class="touch-target w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition">
+              Simpan & Verifikasi Proyek
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: TANTANGAN HOTS -->
+    <section id="sec-hots" class="section-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 md:p-8 border-2 border-amber-200 shadow-xl space-y-6">
+        <div class="flex items-center justify-between border-b pb-4 border-slate-200">
+          <div>
+            <span class="text-xs font-bold text-purple-600 uppercase tracking-wider">Studi Kasus Naratif</span>
+            <h2 class="text-2xl font-extrabold text-slate-800">Tantangan HOTS Kerajinan Serat</h2>
+          </div>
+          <div class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1.5 rounded-full">
+            <i class="fa-solid fa-brain mr-1"></i> Berpikir Kritis
+          </div>
+        </div>
+
+        <!-- Case Story Card -->
+        <div class="bg-gradient-to-r from-purple-50 to-indigo-50 p-6 rounded-2xl border border-purple-200 space-y-3">
+          <span class="bg-purple-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Cerita Masalah Lingkungan</span>
+          <h3 class="font-bold text-slate-800 text-lg">Solusi Mengatasi Gulma Eceng Gondok di Danau Desa</h3>
+          <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            Di danau dekat sekolah Rudi, gulma eceng gondok tumbuh sangat cepat hingga menutupi permukaan air. Warga desa berniat membersihkannya dan membuangnya begitu saja. Rudi dan kelompoknya ingin memanfaatkan eceng gondok tersebut menjadi produk kerajinan bernilai jual tinggi untuk membantu perekonomian desa.
+          </p>
+        </div>
+
+        <!-- Essay Prompt Question -->
+        <div class="space-y-4">
+          <label class="block font-bold text-slate-800 text-sm">
+            Tugas Analisis Uraian:
+            <span class="block text-xs font-normal text-slate-600 mt-1">
+              Sebagai perancang muda, rancanglah langkah pemanfaatan eceng gondok tersebut! Tentukan: (1) Cara pengolahan bahan serat awal agar tidak berjamur, (2) Jenis produk dan sketsa ide yang cocok, serta (3) Teknik pembuatan yang paling tepat beserta alasannya!
+            </span>
+          </label>
+
+          <textarea id="hots-answer" rows="5" placeholder="Tuliskan jawaban analisis kelompokmu secara rinci di sini..." class="w-full text-sm p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-purple-500 outline-none shadow-inner"></textarea>
+
+          <div class="flex justify-between items-center">
+            <div id="hots-feedback" class="text-xs font-bold text-emerald-600"></div>
+            <button onclick="submitHOTSAnswer()" class="touch-target bg-purple-600 hover:bg-purple-700 text-white font-bold px-6 py-3 rounded-xl text-sm shadow">
+              Kirim Jawaban Analisis
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: REFLEKSI PEMBELAJARAN & PENUTUP -->
+    <section id="sec-refleksi" class="section-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 md:p-8 border-2 border-amber-200 shadow-xl space-y-8">
+        <!-- Header -->
+        <div class="border-b pb-4 border-slate-200">
+          <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">Evaluasi Diri</span>
+          <h2 class="text-2xl font-extrabold text-slate-800">Refleksi Pembelajaran Murid</h2>
+        </div>
+
+        <!-- Reflection Interactive Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Emotion Feel Scale -->
+          <div class="bg-rose-50/50 p-5 rounded-2xl border border-rose-200 space-y-3">
+            <h4 class="font-bold text-slate-800 text-sm">Bagaimana perasaanmu setelah mengikuti pembelajaran ini?</h4>
+            <div class="flex justify-around py-2">
+              <button onclick="selectFeeling('Senang')" class="feeling-btn touch-target text-3xl hover:scale-125 transition">😊</button>
+              <button onclick="selectFeeling('Paham')" class="feeling-btn touch-target text-3xl hover:scale-125 transition">💡</button>
+              <button onclick="selectFeeling('Kreatif')" class="feeling-btn touch-target text-3xl hover:scale-125 transition">🎨</button>
+              <button onclick="selectFeeling('Tertantang')" class="feeling-btn touch-target text-3xl hover:scale-125 transition">🔥</button>
+            </div>
+            <div id="feeling-selected" class="text-center text-xs font-bold text-rose-700"></div>
+          </div>
+
+          <!-- Self Check List -->
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+            <h4 class="font-bold text-slate-800 text-sm mb-2">Checklist Pemahaman Mandiri</h4>
+            <label class="flex items-center space-x-2 text-xs text-slate-700">
+              <input type="checkbox" class="rounded text-amber-600 focus:ring-amber-500 w-4 h-4">
+              <span>Saya mampu membedakan jenis serat tumbuhan dan hewan.</span>
+            </label>
+            <label class="flex items-center space-x-2 text-xs text-slate-700">
+              <input type="checkbox" class="rounded text-amber-600 focus:ring-amber-500 w-4 h-4">
+              <span>Saya dapat menggambar sketsa ide kerajinan di papan digital.</span>
+            </label>
+            <label class="flex items-center space-x-2 text-xs text-slate-700">
+              <input type="checkbox" class="rounded text-amber-600 focus:ring-amber-500 w-4 h-4">
+              <span>Saya mampu menentukan teknik menganyam/memintal yang tepat.</span>
+            </label>
+          </div>
+
+        </div>
+
+        <!-- Certificate Preview Card -->
+        <div id="certificate-card" class="bg-gradient-to-tr from-amber-100 via-stone-50 to-amber-200 border-4 border-double border-amber-600 p-6 rounded-3xl text-center space-y-3 shadow-lg">
+          <i class="fa-solid fa-award text-5xl text-amber-600"></i>
+          <h3 class="font-extrabold text-amber-950 text-xl tracking-tight uppercase">Sertifikat Kelulusan Petualang Serat</h3>
+          <p class="text-xs text-slate-600">Diberikan kepada:</p>
+          <div id="cert-student-name" class="font-extrabold text-2xl text-amber-900 underline decoration-amber-500">Nama Murid</div>
+          <div id="cert-student-school" class="text-xs font-bold text-slate-700">Asal Sekolah</div>
+          <p class="text-xs text-slate-600 max-w-md mx-auto">
+            Telah menyelesaikan seluruh level petualangan & asesmen sketsa kerajinan serat alam pada Papan Interaktif Digital.
+          </p>
+          <div class="text-[10px] font-bold text-amber-800 pt-2 border-t border-amber-300">
+            Pengembang Media: Rusnatalia Reni • SMP Negeri 3 Geleo Asa
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer & Developer Info -->
+  <footer class="bg-stone-900 text-stone-400 py-4 px-6 mt-8 text-xs border-t border-stone-800">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+      <div>
+        <span class="font-bold text-amber-500">MPI Prakarya SMP Kelas 7</span> • Pembelajaran Kerajinan Serat Alam
+      </div>
+      <div class="flex items-center space-x-4">
+        <span>Pengembang: <strong>Rusnatalia Reni</strong></span>
+        <span>•</span>
+        <span>Unit Kerja: <strong>SMP Negeri 3 Geleo Asa</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Alert / Notice Modal -->
+  <div id="app-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl border-2 border-amber-400">
+      <div id="modal-icon" class="text-4xl text-amber-600"></div>
+      <h3 id="modal-title" class="font-extrabold text-xl text-slate-800"></h3>
+      <p id="modal-body" class="text-sm text-slate-600"></p>
+      <button onclick="closeModal()" class="touch-target bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm w-full shadow">
+        Mengerti
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Global State Management
+    const appState = {
+      userName: "",
+      userSchool: "",
+      currentScore: 0,
+      completedLevels: {
+        1: { mudah: false, sedang: false, sulit: false },
+        2: { mudah: false, sedang: false, sulit: false },
+        3: { mudah: false, sedang: false, sulit: false }
+      },
+      currentChallenge: null,
+      brushSize: 4,
+      brushColor: '#78350f',
+      isDrawing: false
+    };
+
+    // Quiz Questions Data Structure
+    const challengeData = {      "1-mudah": {
+        title: "Level 1 - Mudah: Klasifikasi Serat",
+        question: "Bahan berikut yang *bukan* termasuk serat alam yang berasal dari tumbuhan adalah...",
+        options: [
+          { text: "Serat Pelepah Pisang", correct: false },
+          { text: "Serat Sutra", correct: true },
+          { text: "Serat Eceng Gondok", correct: false },
+          { text: "Serat Sabut Kelapa", correct: false }
+        ],
+        explanation: "Serat sutra berasal dari kepompong ulat sutra (hewan), bukan tumbuhan!"
+      },
+      "1-sedang": {
+        title: "Level 1 - Sedang: Karakteristik Bahan",
+        question: "Serat alam apa yang sangat lentur setelah dikeringkan dan sering dimanfaatkan warga tepi sungai untuk anyaman keranjang?",
+        options: [
+          { text: "Serat Kapas", correct: false },
+          { text: "Serat Eceng Gondok", correct: true },
+          { text: "Serat Sutra", correct: false },
+          { text: "Serat Wol", correct: false }
+        ],
+        explanation: "Eceng gondok yang dikeringkan memiliki kelenturan tinggi dan fleksibel dianyam."
+      },
+      "1-sulit": {
+        title: "Level 1 - Sulit: Analisis Kegunaan",
+        question: "Mengapa serat sabut kelapa sangat cocok digunakan sebagai bahan baku pembuat keset lantai luar ruangan?",
+        options: [
+          { text: "Karena sangat halus dan lembut dikulit", correct: false },
+          { text: "Karena seratnya kaku, kasar, serta tahan terhadap air", correct: true },
+          { text: "Karena harganya paling mahal", correct: false },
+          { text: "Karena mudah diwarnai dengan pewarna makanan", correct: false }
+        ],
+        explanation: "Sabut kelapa tahan kelembapan dan gesekan kasar sehingga ideal untuk keset luar ruangan."
+      },
+      "2-mudah": {
+        title: "Level 2 - Mudah: Teknik Pengolahan",
+        question: "Proses menyilangkan bahan serat secara berselang-seling antara lusi dan pakan dinamakan teknik...",
+        options: [
+          { text: "Memintal", correct: false },
+          { text: "Menganyam", correct: true },
+          { text: "Menenun", correct: false },
+          { text: "Macrame", correct: false }
+        ],
+        explanation: "Menganyam adalah teknik dasar menyilangkan helaian serat pakan dan lusi."
+      },
+      "2-sedang": {
+        title: "Level 2 - Sedang: Seni Simpul",
+        question: "Seni ikatan dan simpul tali serat untuk membuat hiasan dinding atau tas gantung disebut...",
+        options: [
+          { text: "Macrame", correct: true },
+          { text: "Batik", correct: false },
+          { text: "Bordir", correct: false },
+          { text: "Ukir", correct: false }
+        ],
+        explanation: "Macrame adalah teknik kerajinan tangan berbasis simpul-menyimpul tali serat."
+      },
+      "2-sulit": {
+        title: "Level 2 - Sulit: Pemecahan Masalah Teknik",
+        question: "Jika tali pelepah pisang mudah patah saat dianyam, langkah pengolahan awal apa yang terlupakan?",
+        options: [
+          { text: "Pelepah pisang tidak dijemur sama sekali", correct: false },
+          { text: "Pelepah pisang kurang diembunkan/disetrika agar lentur", correct: true },
+          { text: "Pelepah pisang dicat minyak terlebih dahulu", correct: false },
+          { text: "Pelepah pisang dipotong terlalu tebal", correct: false }
+        ],
+        explanation: "Pengembunan atau pelenturan bahan serat sangat penting agar tidak getas saat dianyam."
+      },
+      "3-mudah": {
+        title: "Level 3 - Mudah: Prinsip Sketsa",
+        question: "Apa tujuan utama membuat sketsa produk kerajinan sebelum melakukan proses produksi?",
+        options: [
+          { text: "Agar bahan serat cepat habis", correct: false },
+          { text: "Sebagai panduan visual bentuk, proporsi, dan rancangan teknik", correct: true },
+          { text: "Hanya untuk formalitas pajangan", correct: false },
+          { text: "Menambah biaya pembuatan", correct: false }
+        ],
+        explanation: "Sketsa menjadi rancangan acuan agar proses produksi sesuai target fungsi dan estetika."
+      },
+      "3-sedang": {
+        title: "Level 3 - Sedang: Komposisi Desain",
+        question: "Dalam membuat sketsa wadah tisu berbahan daun pandan, hal penting apa yang harus diukur secara presisi?",
+        options: [
+          { text: "Ukuran standar kotak tisu dan ketebalan anyaman", correct: true },
+          { text: "Berat tempat sampah sekitar", correct: false },
+          { text: "Jumlah warna yang ada di toko", correct: false },
+          { text: "Nama pabrik tisu", correct: false }
+        ],
+        explanation: "Ukuran sketsa harus sesuai dengan benda yang akan dimasukkan agar dapat berfungsi sempurna."
+      },
+      "3-sulit": {
+        title: "Level 3 - Sulit: Evaluasi Hasil Sketsa",
+        question: "Sebuah sketsa tas berbahan sabut kelapa dirancang tanpa tali pegangan. Bagaimana evaluasi fungsi ergonomisnya?",
+        options: [
+          { text: "Sangat baik karena hemat bahan", correct: false },
+          { text: "Kurang ergonomis karena sulit dijangkau/dijinjing pengguna", correct: true },
+          { text: "Tas tidak memerlukan pegangan", correct: false },
+          { text: "Pasti disukai pembeli", correct: false }
+        ],
+        explanation: "Kenyamanan penggunaan (ergonomis) wajib diperhatikan dalam sketsa fungsi pakai."
+      }
+    };
+
+    // Fullscreen Toggle
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          showModal("Info Fullscreen", "Layar Penuh disimulasikan di browser Anda.");
+        });
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    // App Initialization
+    function startApp() {
+      const name = document.getElementById('input-fullname').value.trim();
+      const school = document.getElementById('input-school').value.trim();
+
+      if (!name) {
+        showModal("Identitas Belum Lengkap", "Silakan isi Nama Lengkap Anda terlebih dahulu untuk memulai petualangan!");
+        return;
+      }
+
+      appState.userName = name;
+      appState.userSchool = school || "SMP Negeri 3 Geleo Asa";
+
+      // Update UI Badges
+      document.getElementById('display-user-name').innerText = appState.userName;
+      document.getElementById('display-user-school').innerText = appState.userSchool;
+      document.getElementById('user-badge').classList.remove('hidden');
+      document.getElementById('user-badge').classList.add('flex');
+      document.getElementById('btn-home').classList.remove('hidden');
+      document.getElementById('btn-home').classList.add('flex');
+      document.getElementById('top-progress-container').classList.remove('hidden');
+      document.getElementById('top-progress-container').classList.add('flex');
+
+      document.getElementById('cert-student-name').innerText = appState.userName;
+      document.getElementById('cert-student-school').innerText = appState.userSchool;
+
+      // Navigate to Menu
+      navTo('sec-menu');
+    }
+
+    // Dynamic Navigation Routing
+    function navTo(sectionId) {
+      const sections = document.querySelectorAll('.section-panel');
+      sections.forEach(sec => sec.classList.add('hidden'));
+
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      if (sectionId === 'sec-asesmen') {
+        initCanvas();
+      }
+    }
+
+    // Modal Manager
+    function showModal(title, body) {
+      document.getElementById('modal-title').innerText = title;
+      document.getElementById('modal-body').innerText = body;
+      document.getElementById('app-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('app-modal').classList.add('hidden');
+    }
+
+    function switchMateriTab(tabId) {
+      const tabs = document.querySelectorAll('.tab-materi-content');
+      tabs.forEach(t => t.classList.add('hidden'));
+
+      const btns = document.querySelectorAll('.tab-materi-btn');
+      btns.forEach(b => {
+        b.classList.remove('bg-emerald-600', 'text-white');
+        b.classList.add('bg-slate-100', 'text-slate-700');
+      });
+
+      document.getElementById(tabId).classList.remove('hidden');
+
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+        activeBtn.classList.add('bg-emerald-600', 'text-white');
+      }
+    }
+
+    function startChallenge(level, difficulty) {
+      const key = `${level}-${difficulty}`;
+      const data = challengeData[key];
+      if (!data) return;
+
+      appState.currentChallenge = { level, difficulty, key };
+
+      const box = document.getElementById('challenge-box');
+      document.getElementById('challenge-title-badge').innerText = data.title;
+      document.getElementById('challenge-question').innerText = data.question;
+
+      const optionsContainer = document.getElementById('challenge-options');
+      optionsContainer.innerHTML = '';
+
+      data.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "touch-target w-full bg-white hover:bg-amber-100 border border-slate-300 p-3 rounded-xl text-xs md:text-sm font-semibold text-left transition active:scale-98";
+        btn.innerHTML = `<span class="inline-block w-6 h-6 bg-amber-200 text-amber-900 rounded-full text-center leading-6 font-bold mr-2">${String.fromCharCode(65 + idx)}</span> ${opt.text}`;
+        btn.onclick = () => answerChallenge(opt.correct, data.explanation);
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById('challenge-feedback').classList.add('hidden');
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closeChallengeBox() {
+      document.getElementById('challenge-box').classList.add('hidden');
+    }
+
+    function answerChallenge(isCorrect, explanation) {
+      const feedback = document.getElementById('challenge-feedback');
+      feedback.classList.remove('hidden');
+
+      if (isCorrect) {
+        feedback.className = "p-4 rounded-xl font-bold text-xs md:text-sm bg-emerald-100 text-emerald-800 border border-emerald-300";
+        feedback.innerHTML = `<i class="fa-solid fa-circle-check text-lg mr-2"></i> Jawaban Benar! +10 Poin.<br><span class="font-normal mt-1 block">${explanation}</span>`;
+
+        // Update Level State
+        const { level, difficulty } = appState.currentChallenge;
+        if (!appState.completedLevels[level][difficulty]) {
+          appState.completedLevels[level][difficulty] = true;
+          appState.currentScore += 10;
+          document.getElementById(`star-${level}-${difficulty}`).className = "text-amber-500";
+        }
+
+        updateAdventureLocks();
+        updateOverallProgress();
+
+      } else {
+        feedback.className = "p-4 rounded-xl font-bold text-xs md:text-sm bg-rose-100 text-rose-800 border border-rose-300";
+        feedback.innerHTML = `<i class="fa-solid fa-circle-xmark text-lg mr-2"></i> Jawaban Kurang Tepat. Coba lagi!<br><span class="font-normal mt-1 block">${explanation}</span>`;
+      }
+    }
+
+    function updateAdventureLocks() {
+      document.getElementById('adventure-score').innerText = appState.currentScore;
+
+      // Unlock Level 2 if Level 1 complete
+      const l1 = appState.completedLevels[1];
+      if (l1.mudah && l1.sedang && l1.sulit) {
+        document.getElementById('card-lvl-2').classList.remove('opacity-90', 'bg-slate-100');
+        document.getElementById('card-lvl-2').classList.add('bg-amber-50', 'border-amber-400');
+        document.getElementById('lock-lvl-2').className = "fa-solid fa-lock-open text-emerald-600 text-lg";
+
+        ['mudah', 'sedang', 'sulit'].forEach(d => {
+          const btn = document.getElementById(`btn-lvl-2-${d}`);
+          btn.removeAttribute('disabled');
+          btn.classList.remove('opacity-60');
+        });
+      }
+
+      // Unlock Level 3 if Level 2 complete
+      const l2 = appState.completedLevels[2];
+      if (l2.mudah && l2.sedang && l2.sulit) {
+        document.getElementById('card-lvl-3').classList.remove('opacity-90', 'bg-slate-100');
+        document.getElementById('card-lvl-3').classList.add('bg-amber-50', 'border-amber-400');
+        document.getElementById('lock-lvl-3').className = "fa-solid fa-lock-open text-emerald-600 text-lg";
+
+        ['mudah', 'sedang', 'sulit'].forEach(d => {
+          const btn = document.getElementById(`btn-lvl-3-${d}`);
+          btn.removeAttribute('disabled');
+          btn.classList.remove('opacity-60');
+        });
+      }
+    }
+
+    function updateOverallProgress() {
+      let totalTasks = 9; // 3 levels x 3 difficulties
+      let completed = 0;
+
+      for (let l in appState.completedLevels) {
+        for (let d in appState.completedLevels[l]) {
+          if (appState.completedLevels[l][d]) completed++;
+        }
+      }
+
+      const percent = Math.round((completed / totalTasks) * 100);
+      document.getElementById('top-progress-bar').style.width = `${percent}%`;
+      document.getElementById('top-progress-text').innerText = `${percent}%`;
+    }
+
+    let canvas, ctx;
+
+    function initCanvas() {
+      canvas = document.getElementById('sketch-canvas');
+      if (!canvas) return;
+      ctx = canvas.getContext('2d');
+
+      // Adjust Canvas Resolution dynamically
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width || 600;
+      canvas.height = rect.height || 320;
+
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = appState.brushColor;
+      ctx.lineWidth = appState.brushSize;
+
+      // Event Listeners for Touch & Mouse
+      canvas.removeEventListener('mousedown', startDraw);
+      canvas.removeEventListener('mousemove', draw);
+      canvas.removeEventListener('mouseup', stopDraw);
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', draw);
+      canvas.addEventListener('mouseup', stopDraw);
+
+      // Touch Events for IFP Screen
+      canvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const mouseEvent = new MouseEvent('mousedown', {
+          clientX: touch.clientX,
+          clientY: touch.clientY
+        });
+        canvas.dispatchEvent(mouseEvent);
+      });
+
+      canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const mouseEvent = new MouseEvent('mousemove', {
+          clientX: touch.clientX,
+          clientY: touch.clientY
+        });
+        canvas.dispatchEvent(mouseEvent);
+      });
+
+      canvas.addEventListener('touchend', (e) => {
+        const mouseEvent = new MouseEvent('mouseup', {});
+        canvas.dispatchEvent(mouseEvent);
+      });
+
+      // Color picker
+      const colorInput = document.getElementById('canvas-color');
+      if (colorInput) {
+        colorInput.addEventListener('input', (e) => {
+          appState.brushColor = e.target.value;
+          ctx.strokeStyle = appState.brushColor;
+        });
+      }
+    }
+
+    function startDraw(e) {
+      appState.isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      ctx.beginPath();
+      ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    }
+
+    function draw(e) {
+      if (!appState.isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+      ctx.stroke();
+    }
+
+    function stopDraw() {
+      appState.isDrawing = false;
+    }
+
+    function setBrushSize(size) {
+      appState.brushSize = size;
+      if (ctx) ctx.lineWidth = size;
+    }
+
+    function clearCanvas() {
+      if (ctx && canvas) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function submitProject() {
+      const title = document.getElementById('project-title').value.trim();
+      const reason = document.getElementById('project-reason').value.trim();
+
+      if (!title || !reason) {
+        showModal("Lengkapi Proyek", "Mohon isi Nama Produk dan Alasan Pemilihan Teknik terlebih dahulu!");
+        return;
+      }
+
+      showModal("Proyek Berhasil Disimpan!", `Rancangan karya '${title}' kelompok ${appState.userName} telah terverifikasi di papan digital. Kinerja sangat baik!`);
+    }
+
+    function submitHOTSAnswer() {
+      const ans = document.getElementById('hots-answer').value.trim();
+      if (ans.length < 20) {
+        showModal("Jawaban Kurang Lengkap", "Tuliskan analisis yang lebih terperinci mengenai pengolahan eceng gondok, sketsa ide, dan tekniknya.");
+        return;
+      }
+
+      document.getElementById('hots-feedback').innerText = "✓ Jawaban Analisis HOTS berhasil dikirim dan diverifikasi!";
+      showModal("Analisis HOTS Luar Biasa!", "Terima kasih telah memberikan solusi kritis pemanfaatan serat eceng gondok untuk kearifan lokal desa.");
+    }
+
+    function selectFeeling(feeling) {
+      document.getElementById('feeling-selected').innerText = `Perasaan Anda: ${feeling}! Tetap semangat belajar Prakarya.`;
+    }
+  </script>
+</body>
+</html>
